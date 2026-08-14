@@ -1,0 +1,2397 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Quiz Halal & Haram</title>
+
+<style>
+
+/* =========================================================
+   GLOBAL
+========================================================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+
+    min-height: 100vh;
+
+    background:
+        radial-gradient(
+            circle at top left,
+            rgba(255,255,255,0.16),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at bottom right,
+            rgba(20,184,166,0.18),
+            transparent 30%
+        ),
+        linear-gradient(
+            135deg,
+            #04142f,
+            #082f6b,
+            #087f8c
+        );
+
+    color: white;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+
+    overflow-x: hidden;
+}
+
+.container {
+    width: 100%;
+    max-width: 1100px;
+}
+
+.screen {
+    display: none;
+    width: 100%;
+}
+
+.screen.active {
+    display: block;
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+/* =========================================================
+   DECORATIVE BACKGROUND
+========================================================= */
+
+body::before,
+body::after {
+
+    content: "";
+
+    position: fixed;
+
+    width: 250px;
+    height: 250px;
+
+    border-radius: 50%;
+
+    background: rgba(255,255,255,0.04);
+
+    pointer-events: none;
+}
+
+body::before {
+
+    top: -100px;
+    right: -80px;
+}
+
+body::after {
+
+    bottom: -100px;
+    left: -80px;
+}
+
+
+/* =========================================================
+   WELCOME PAGE
+========================================================= */
+
+.welcome-card {
+
+    position: relative;
+
+    text-align: center;
+
+    padding:
+        clamp(30px, 6vw, 65px);
+
+    border-radius:
+        clamp(22px, 4vw, 35px);
+
+    background:
+        rgba(255,255,255,0.11);
+
+    border:
+        1px solid rgba(255,255,255,0.2);
+
+    backdrop-filter: blur(18px);
+
+    box-shadow:
+        0 25px 60px rgba(0,0,0,0.3);
+
+    overflow: hidden;
+}
+
+.welcome-card::before {
+
+    content: "☪";
+
+    position: absolute;
+
+    right: 25px;
+    top: 15px;
+
+    font-size: 60px;
+
+    opacity: 0.08;
+}
+
+.moon {
+
+    font-size:
+        clamp(50px, 9vw, 80px);
+
+    margin-bottom: 10px;
+
+    animation:
+        floatMoon 3s ease-in-out infinite;
+}
+
+@keyframes floatMoon {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+
+}
+
+.welcome-card h1 {
+
+    font-size:
+        clamp(32px, 7vw, 65px);
+
+    line-height: 1.1;
+
+    margin-bottom: 15px;
+
+    letter-spacing: 1px;
+}
+
+.welcome-card h2 {
+
+    color: #a7f3d0;
+
+    font-size:
+        clamp(17px, 3vw, 25px);
+
+    font-weight: 500;
+
+    margin-bottom: 22px;
+}
+
+.welcome-description {
+
+    max-width: 760px;
+
+    margin: auto;
+
+    color: #e2e8f0;
+
+    line-height: 1.8;
+
+    font-size:
+        clamp(14px, 2vw, 18px);
+}
+
+
+/* =========================================================
+   RULES
+========================================================= */
+
+.rules {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 15px;
+
+    margin:
+        30px 0;
+}
+
+.rule {
+
+    background:
+        rgba(255,255,255,0.09);
+
+    border:
+        1px solid rgba(255,255,255,0.08);
+
+    border-radius: 18px;
+
+    padding:
+        clamp(15px, 3vw, 22px);
+
+    transition: 0.3s;
+}
+
+.rule:hover {
+
+    transform: translateY(-5px);
+
+    background:
+        rgba(255,255,255,0.15);
+}
+
+.rule-icon {
+
+    font-size:
+        clamp(25px, 5vw, 36px);
+
+    margin-bottom: 8px;
+}
+
+.rule p {
+
+    color: #dbeafe;
+
+    font-size:
+        clamp(12px, 2vw, 15px);
+}
+
+
+/* =========================================================
+   START BUTTON
+========================================================= */
+
+.start-btn,
+.restart-btn {
+
+    border: none;
+
+    padding:
+        16px 42px;
+
+    border-radius: 50px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #facc15,
+            #f59e0b
+        );
+
+    color: #172554;
+
+    font-size:
+        clamp(15px, 2.5vw, 19px);
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 10px 25px rgba(0,0,0,0.25);
+
+    transition: 0.3s;
+}
+
+.start-btn:hover,
+.restart-btn:hover {
+
+    transform:
+        translateY(-3px)
+        scale(1.03);
+
+    box-shadow:
+        0 15px 30px rgba(0,0,0,0.3);
+}
+
+
+/* =========================================================
+   QUIZ CARD
+========================================================= */
+
+.quiz-card {
+
+    background:
+        rgba(255,255,255,0.97);
+
+    color: #172554;
+
+    border-radius:
+        clamp(20px, 4vw, 30px);
+
+    padding:
+        clamp(20px, 4vw, 40px);
+
+    box-shadow:
+        0 25px 60px rgba(0,0,0,0.3);
+}
+
+
+/* =========================================================
+   TOP BAR
+========================================================= */
+
+.top-bar {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 10px;
+
+    flex-wrap: wrap;
+
+    margin-bottom: 20px;
+}
+
+.question-number {
+
+    color: #0b3d91;
+
+    font-weight: bold;
+
+    font-size:
+        clamp(13px, 2vw, 17px);
+}
+
+.score {
+
+    background: #dbeafe;
+
+    color: #1e3a8a;
+
+    padding:
+        8px 15px;
+
+    border-radius: 50px;
+
+    font-weight: bold;
+
+    font-size:
+        clamp(13px, 2vw, 16px);
+}
+
+.timer {
+
+    background: #fee2e2;
+
+    color: #b91c1c;
+
+    padding:
+        8px 15px;
+
+    border-radius: 50px;
+
+    font-weight: bold;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 5px;
+
+    font-size:
+        clamp(13px, 2vw, 16px);
+
+    transition: 0.3s;
+}
+
+.timer.warning {
+
+    animation:
+        timerPulse 0.7s infinite;
+}
+
+@keyframes timerPulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.08);
+    }
+
+}
+
+
+/* =========================================================
+   PROGRESS BAR
+========================================================= */
+
+.progress-container {
+
+    width: 100%;
+
+    height: 9px;
+
+    background: #e2e8f0;
+
+    border-radius: 50px;
+
+    overflow: hidden;
+
+    margin-bottom: 28px;
+}
+
+.progress {
+
+    width: 0%;
+
+    height: 100%;
+
+    background:
+        linear-gradient(
+            90deg,
+            #0b3d91,
+            #14b8a6
+        );
+
+    transition:
+        width 0.4s ease;
+}
+
+
+/* =========================================================
+   QUESTION
+========================================================= */
+
+.question-label {
+
+    color: #64748b;
+
+    font-size:
+        clamp(11px, 1.8vw, 14px);
+
+    font-weight: 600;
+
+    margin-bottom: 8px;
+
+    letter-spacing: 1px;
+}
+
+.question {
+
+    font-size:
+        clamp(22px, 4vw, 38px);
+
+    line-height: 1.35;
+
+    margin-bottom: 25px;
+
+    color: #172554;
+}
+
+
+/* =========================================================
+   OPTIONS
+========================================================= */
+
+.options {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap:
+        clamp(10px, 2vw, 17px);
+}
+
+.option {
+
+    border:
+        2px solid #dbeafe;
+
+    background: #f8fafc;
+
+    color: #172554;
+
+    min-height:
+        clamp(60px, 8vw, 80px);
+
+    padding:
+        clamp(14px, 2.5vw, 20px);
+
+    border-radius: 16px;
+
+    font-size:
+        clamp(14px, 2vw, 18px);
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    text-align: left;
+
+    transition: 0.25s;
+
+    display: flex;
+
+    align-items: center;
+}
+
+.option:hover {
+
+    border-color: #0b3d91;
+
+    background: #eff6ff;
+
+    transform: translateY(-2px);
+}
+
+.option.correct {
+
+    background: #dcfce7;
+
+    border-color: #16a34a;
+
+    color: #166534;
+
+    animation:
+        correctAnswer 0.4s ease;
+}
+
+.option.wrong {
+
+    background: #fee2e2;
+
+    border-color: #dc2626;
+
+    color: #991b1b;
+
+    animation:
+        wrongAnswer 0.4s ease;
+}
+
+@keyframes correctAnswer {
+
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.03);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+@keyframes wrongAnswer {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-5px);
+    }
+
+    75% {
+        transform: translateX(5px);
+    }
+}
+
+.option.disabled {
+
+    cursor: default;
+
+    pointer-events: none;
+}
+
+
+/* =========================================================
+   EXPLANATION
+========================================================= */
+
+.explanation {
+
+    display: none;
+
+    margin-top: 20px;
+
+    padding:
+        clamp(15px, 3vw, 22px);
+
+    border-radius: 18px;
+
+    background: #eff6ff;
+
+    border-left:
+        5px solid #0b3d91;
+
+    color: #334155;
+
+    line-height: 1.7;
+
+    font-size:
+        clamp(13px, 2vw, 16px);
+}
+
+.explanation.show {
+
+    display: block;
+
+    animation:
+        fadeIn 0.4s ease;
+}
+
+.explanation strong {
+
+    color: #0b3d91;
+}
+
+
+/* =========================================================
+   NEXT BUTTON
+========================================================= */
+
+.next-btn {
+
+    display: none;
+
+    width: 100%;
+
+    margin-top: 20px;
+
+    padding:
+        clamp(13px, 2vw, 17px);
+
+    border: none;
+
+    border-radius: 15px;
+
+    background: #0b3d91;
+
+    color: white;
+
+    font-size:
+        clamp(15px, 2vw, 18px);
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.next-btn.show {
+
+    display: block;
+}
+
+.next-btn:hover {
+
+    background: #062d70;
+
+    transform: translateY(-2px);
+}
+
+
+/* =========================================================
+   RESULT PAGE
+========================================================= */
+
+.result-card {
+
+    background:
+        rgba(255,255,255,0.97);
+
+    color: #172554;
+
+    border-radius:
+        clamp(20px, 4vw, 30px);
+
+    padding:
+        clamp(30px, 6vw, 60px);
+
+    text-align: center;
+
+    box-shadow:
+        0 25px 60px rgba(0,0,0,0.3);
+}
+
+.trophy {
+
+    font-size:
+        clamp(55px, 10vw, 85px);
+
+    margin-bottom: 15px;
+
+    animation:
+        trophyBounce 1.5s infinite;
+}
+
+@keyframes trophyBounce {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+.result-card h1 {
+
+    font-size:
+        clamp(30px, 6vw, 50px);
+
+    margin-bottom: 10px;
+}
+
+.result-message {
+
+    color: #64748b;
+
+    font-size:
+        clamp(15px, 2.5vw, 19px);
+
+    margin-bottom: 25px;
+}
+
+
+/* =========================================================
+   SCORE CIRCLE
+========================================================= */
+
+.score-circle {
+
+    width:
+        clamp(145px, 25vw, 190px);
+
+    height:
+        clamp(145px, 25vw, 190px);
+
+    margin:
+        25px auto;
+
+    border-radius: 50%;
+
+    background:
+        linear-gradient(
+            135deg,
+            #0b3d91,
+            #14b8a6
+        );
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    flex-direction: column;
+
+    color: white;
+
+    box-shadow:
+        0 15px 35px rgba(11,61,145,0.3);
+}
+
+.final-score {
+
+    font-size:
+        clamp(30px, 6vw, 45px);
+
+    font-weight: bold;
+}
+
+.percentage {
+
+    font-size:
+        clamp(13px, 2vw, 17px);
+}
+
+
+/* =========================================================
+   RESULT DETAILS
+========================================================= */
+
+.result-details {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 12px;
+
+    margin: 30px 0;
+}
+
+.result-box {
+
+    background: #f1f5f9;
+
+    border-radius: 16px;
+
+    padding:
+        clamp(12px, 2vw, 18px);
+}
+
+.result-box span {
+
+    display: block;
+
+    font-size:
+        clamp(22px, 4vw, 30px);
+
+    font-weight: bold;
+
+    color: #0b3d91;
+}
+
+.result-box small {
+
+    color: #64748b;
+
+    font-size:
+        clamp(11px, 1.8vw, 14px);
+}
+
+
+/* =========================================================
+   PORTRAIT MODE
+========================================================= */
+
+@media (orientation: portrait) {
+
+    body {
+
+        align-items: flex-start;
+
+        padding:
+            15px;
+    }
+
+    .container {
+
+        max-width: 700px;
+    }
+
+    .rules {
+
+        grid-template-columns: 1fr;
+    }
+
+    .options {
+
+        grid-template-columns: 1fr;
+    }
+
+    .option {
+
+        min-height: 65px;
+    }
+
+    .top-bar {
+
+        justify-content: center;
+    }
+
+    .question-number {
+
+        width: 100%;
+
+        text-align: center;
+    }
+
+}
+
+
+/* =========================================================
+   LANDSCAPE MODE
+========================================================= */
+
+@media (orientation: landscape) {
+
+    body {
+
+        align-items: center;
+
+        padding:
+            12px 3vw;
+    }
+
+    .container {
+
+        max-width: 1100px;
+    }
+
+    .quiz-card {
+
+        max-height: 94vh;
+
+        overflow-y: auto;
+    }
+
+    .welcome-card {
+
+        padding:
+            clamp(25px, 5vh, 50px);
+    }
+
+    .welcome-card h1 {
+
+        font-size:
+            clamp(32px, 7vh, 58px);
+    }
+
+    .moon {
+
+        font-size:
+            clamp(40px, 9vh, 65px);
+    }
+
+    .rules {
+
+        margin:
+            18px 0;
+    }
+
+    .question {
+
+        font-size:
+            clamp(22px, 5vh, 38px);
+    }
+
+}
+
+
+/* =========================================================
+   SMALL PHONE
+========================================================= */
+
+@media (max-width: 480px) {
+
+    body {
+
+        padding: 10px;
+    }
+
+    .welcome-card {
+
+        padding:
+            30px 18px;
+    }
+
+    .quiz-card {
+
+        padding:
+            18px 14px;
+    }
+
+    .top-bar {
+
+        gap: 7px;
+    }
+
+    .score,
+    .timer {
+
+        padding:
+            6px 10px;
+    }
+
+    .question {
+
+        font-size: 23px;
+    }
+
+    .option {
+
+        font-size: 15px;
+
+        padding: 15px;
+    }
+
+}
+
+
+/* =========================================================
+   TABLET LANDSCAPE
+========================================================= */
+
+@media (min-width: 768px)
+and (orientation: landscape) {
+
+    .container {
+
+        max-width: 1150px;
+    }
+
+    .quiz-card {
+
+        padding:
+            35px 45px;
+    }
+
+    .option {
+
+        min-height: 75px;
+    }
+
+}
+
+
+/* =========================================================
+   LARGE SCREEN / PROJECTOR
+========================================================= */
+
+@media (min-width: 1200px)
+and (orientation: landscape) {
+
+    .container {
+
+        max-width: 1250px;
+    }
+
+    .quiz-card {
+
+        padding:
+            40px 55px;
+    }
+
+    .question {
+
+        font-size: 40px;
+    }
+
+    .option {
+
+        font-size: 19px;
+
+        min-height: 85px;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+<!-- =====================================================
+     WELCOME SCREEN
+====================================================== -->
+
+<section
+    id="welcomeScreen"
+    class="screen active"
+>
+
+    <div class="welcome-card">
+
+        <div class="moon">
+            ☪️
+        </div>
+
+        <h1>
+            QUIZ HALAL & HARAM
+        </h1>
+
+        <h2>
+            Kenali Makanan, Fahami Hukumnya
+        </h2>
+
+        <p class="welcome-description">
+
+            Uji pengetahuan anda tentang hukum
+            makanan dan minuman berdasarkan
+            prinsip halal dan haram dalam Islam.
+
+            Jawab semua soalan dengan pantas
+            dan lihat sejauh mana pengetahuan
+            anda!
+
+        </p>
+
+
+        <div class="rules">
+
+            <div class="rule">
+
+                <div class="rule-icon">
+                    📝
+                </div>
+
+                <p>
+                    16 Soalan
+                </p>
+
+            </div>
+
+
+            <div class="rule">
+
+                <div class="rule-icon">
+                    ⏱️
+                </div>
+
+                <p>
+                    20 Saat / Soalan
+                </p>
+
+            </div>
+
+
+            <div class="rule">
+
+                <div class="rule-icon">
+                    🏆
+                </div>
+
+                <p>
+                    1 Markah
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <button
+            class="start-btn"
+            onclick="startQuiz()"
+        >
+
+            MULA KUIZ 🚀
+
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     QUIZ SCREEN
+====================================================== -->
+
+<section
+    id="quizScreen"
+    class="screen"
+>
+
+    <div class="quiz-card">
+
+
+        <div class="top-bar">
+
+            <div
+                class="question-number"
+                id="questionNumber"
+            >
+                Soalan 1 / 16
+            </div>
+
+
+            <div class="score">
+
+                ⭐ Skor:
+                <span id="score">
+                    0
+                </span>
+
+            </div>
+
+
+            <div
+                class="timer"
+                id="timerBox"
+            >
+
+                ⏱️
+
+                <span id="timer">
+                    20
+                </span>
+
+                s
+
+            </div>
+
+        </div>
+
+
+        <div class="progress-container">
+
+            <div
+                class="progress"
+                id="progress"
+            ></div>
+
+        </div>
+
+
+        <div class="question-label">
+
+            PILIH JAWAPAN YANG BETUL
+
+        </div>
+
+
+        <h2
+            class="question"
+            id="question"
+        >
+            Soalan
+        </h2>
+
+
+        <div
+            class="options"
+            id="options"
+        ></div>
+
+
+        <div
+            class="explanation"
+            id="explanation"
+        ></div>
+
+
+        <button
+            class="next-btn"
+            id="nextBtn"
+            onclick="nextQuestion()"
+        >
+
+            SOALAN SETERUSNYA →
+
+        </button>
+
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     RESULT SCREEN
+====================================================== -->
+
+<section
+    id="resultScreen"
+    class="screen"
+>
+
+    <div class="result-card">
+
+
+        <div
+            class="trophy"
+            id="trophy"
+        >
+            🏆
+        </div>
+
+
+        <h1 id="resultTitle">
+            Tahniah!
+        </h1>
+
+
+        <p
+            class="result-message"
+            id="resultMessage"
+        >
+            Anda telah menamatkan kuiz.
+        </p>
+
+
+        <div class="score-circle">
+
+            <div class="final-score">
+
+                <span id="finalScore">
+                    0
+                </span>
+
+                /16
+
+            </div>
+
+
+            <div
+                class="percentage"
+                id="percentage"
+            >
+                0%
+            </div>
+
+        </div>
+
+
+        <div class="result-details">
+
+
+            <div class="result-box">
+
+                <span id="correctAnswers">
+                    0
+                </span>
+
+                <small>
+                    Betul
+                </small>
+
+            </div>
+
+
+            <div class="result-box">
+
+                <span id="wrongAnswers">
+                    0
+                </span>
+
+                <small>
+                    Salah
+                </small>
+
+            </div>
+
+
+            <div class="result-box">
+
+                <span id="totalQuestions">
+                    16
+                </span>
+
+                <small>
+                    Jumlah Soalan
+                </small>
+
+            </div>
+
+
+        </div>
+
+
+        <button
+            class="restart-btn"
+            onclick="restartQuiz()"
+        >
+
+            🔄 CUBA LAGI
+
+        </button>
+
+
+    </div>
+
+</section>
+
+
+</div>
+
+
+<script>
+
+
+/* =========================================================
+   SOALAN KUIZ
+========================================================= */
+
+const questionBank = [
+
+
+    {
+        question:
+            "Apakah hukum memakan cuka?",
+
+        options: [
+            "Halal",
+            "Haram",
+            "Makruh",
+            "Syubhah"
+        ],
+
+        answer:
+            "Halal",
+
+        explanation:
+            "Cuka dan bahan asas memasak adalah halal dan suci. Terdapat hadis sahih Muslim No. 2052 yang memuji cuka sebagai sebaik-baik hidangan."
+    },
+
+
+    {
+        question:
+            "Bilakah puding menjadi haram?",
+
+        options: [
+            "Apabila menggunakan gula",
+            "Apabila menggunakan susu",
+            "Apabila menggunakan gelatin daripada babi",
+            "Apabila menggunakan agar-agar"
+        ],
+
+        answer:
+            "Apabila menggunakan gelatin daripada babi",
+
+        explanation:
+            "Puding adalah halal jika menggunakan agar-agar atau rumpai laut, atau gelatin daripada haiwan yang halal dan disembelih mengikut syarak. Puding menjadi haram jika menggunakan gelatin daripada babi."
+    },
+
+
+    {
+        question:
+            "Apakah hukum memakan Blood Sausage?",
+
+        options: [
+            "Halal",
+            "Haram",
+            "Makruh",
+            "Syubhah"
+        ],
+
+        answer:
+            "Haram",
+
+        explanation:
+            "Blood Sausage mengandungi darah. Darah yang mengalir adalah haram dimakan berdasarkan larangan dalam Surah al-Ma'idah ayat 3."
+    },
+
+
+    {
+        question:
+            "Apakah hukum meminum air kosong yang bersih dan tidak bercampur najis?",
+
+        options: [
+            "Haram",
+            "Makruh",
+            "Halal",
+            "Syubhah"
+        ],
+
+        answer:
+            "Halal",
+
+        explanation:
+            "Air bersih yang tidak bercampur dengan najis atau bahan bernajis adalah suci dan halal diminum."
+    },
+
+
+    {
+        question:
+            "Apakah hukum asal bagi sayur-sayuran?",
+
+        options: [
+            "Haram",
+            "Halal",
+            "Makruh",
+            "Wajib"
+        ],
+
+        answer:
+            "Halal",
+
+        explanation:
+            "Sayur-sayuran pada asalnya adalah halal dan suci untuk dimakan."
+    },
+
+
+    {
+        question:
+            "Apakah hukum memakan ikan?",
+
+        options: [
+            "Haram",
+            "Halal",
+            "Makruh",
+            "Syubhah"
+        ],
+
+        answer:
+            "Halal",
+
+        explanation:
+            "Hidupan laut seperti ikan adalah halal dimakan dan tidak memerlukan sembelihan seperti haiwan darat."
+    },
+
+
+    {
+        question:
+            "Mengapakah sate kala jengking dihukum haram?",
+
+        options: [
+            "Kerana rasanya pahit",
+            "Kerana ia haiwan berbisa dan boleh memudaratkan",
+            "Kerana ia hidup di dalam air",
+            "Kerana ia terlalu kecil"
+        ],
+
+        answer:
+            "Kerana ia haiwan berbisa dan boleh memudaratkan",
+
+        explanation:
+            "Kala jengking tergolong dalam haiwan yang beracun atau berbisa dan boleh memudaratkan kesihatan serta nyawa."
+    },
+
+
+    {
+        question:
+            "Apakah hukum memakan khinzir?",
+
+        options: [
+            "Halal",
+            "Makruh",
+            "Haram",
+            "Sunat"
+        ],
+
+        answer:
+            "Haram",
+
+        explanation:
+            "Khinzir dan seluruh bahagiannya seperti daging, lemak, tulang dan kulit adalah haram dimakan menurut syariat Islam."
+    },
+
+
+    {
+        question:
+            "Apakah hukum asal buah anggur segar?",
+
+        options: [
+            "Haram",
+            "Halal",
+            "Makruh",
+            "Syubhah"
+        ],
+
+        answer:
+            "Halal",
+
+        explanation:
+            "Buah-buahan segar daripada tumbuhan pada asalnya adalah halal dan tayyib."
+    },
+
+
+    {
+        question:
+            "Susu daripada lembu yang halal dimakan mempunyai hukum:",
+
+        options: [
+            "Haram",
+            "Halal",
+            "Makruh",
+            "Syubhah"
+        ],
+
+        answer:
+            "Halal",
+
+        explanation:
+            "Susu daripada haiwan yang halal dimakan seperti lembu, kambing dan unta adalah halal dan baik."
+    },
+
+
+    {
+        question:
+            "Apakah hukum daging yang tidak diketahui sumbernya berdasarkan bahan rujukan ini?",
+
+        options: [
+            "Halal",
+            "Haram",
+            "Sunat",
+            "Wajib"
+        ],
+
+        answer:
+            "Haram",
+
+        explanation:
+            "Berdasarkan bahan rujukan kuiz ini, daging yang tidak diketahui sumbernya dianggap haram dimakan."
+    },
+
+
+    {
+        question:
+            "Apakah hukum arak atau minuman beralkohol yang memabukkan?",
+
+        options: [
+            "Halal",
+            "Makruh",
+            "Haram",
+            "Sunat"
+        ],
+
+        answer:
+            "Haram",
+
+        explanation:
+            "Khamar atau minuman yang memabukkan adalah haram, sama ada diminum dalam kuantiti sedikit atau banyak."
+    },
+
+
+    {
+        question:
+            "Mengapakah tapai dihukum halal berdasarkan bahan rujukan ini?",
+
+        options: [
+            "Kerana tiada proses fermentasi",
+            "Kerana alkohol semula jadinya tidak memabukkan",
+            "Kerana tapai ialah buah",
+            "Kerana semua makanan yang difermentasi adalah halal"
+        ],
+
+        answer:
+            "Kerana alkohol semula jadinya tidak memabukkan",
+
+        explanation:
+            "Tapai merupakan makanan tradisional hasil fermentasi. Berdasarkan bahan rujukan ini, alkohol semula jadi yang terhasil tidak memabukkan dan bukan bertujuan menghasilkan khamar."
+    },
+
+
+    {
+        question:
+            "Apakah hukum memakan katak mengikut Mazhab Syafi'i?",
+
+        options: [
+            "Halal",
+            "Haram",
+            "Sunat",
+            "Makruh"
+        ],
+
+        answer:
+            "Haram",
+
+        explanation:
+            "Mengikut Mazhab Syafi'i, katak haram dimakan kerana terdapat hadis yang melarang membunuh katak. Katak juga merupakan haiwan dua alam."
+    },
+
+
+    {
+        question:
+            "Apakah syarat utama daging lembu menjadi halal?",
+
+        options: [
+            "Dimasak sehingga garing",
+            "Dibeli dengan harga murah",
+            "Disembelih mengikut tatacara syariat Islam",
+            "Dicampurkan dengan sayur"
+        ],
+
+        answer:
+            "Disembelih mengikut tatacara syariat Islam",
+
+        explanation:
+            "Daging lembu adalah halal apabila haiwan tersebut halal dimakan dan disembelih mengikut tatacara syariat Islam oleh seorang Muslim."
+    },
+
+
+    {
+        question:
+            "Antara berikut, yang manakah HARAM?",
+
+        options: [
+            "Cuka",
+            "Ikan",
+            "Khinzir",
+            "Buah anggur"
+        ],
+
+        answer:
+            "Khinzir",
+
+        explanation:
+            "Khinzir adalah haram dimakan. Cuka, ikan dan buah anggur pula termasuk dalam makanan yang dinyatakan halal dalam bahan rujukan."
+    }
+
+];
+
+
+/* =========================================================
+   VARIABLES
+========================================================= */
+
+let questions = [];
+
+let currentQuestion = 0;
+
+let score = 0;
+
+let correctCount = 0;
+
+let wrongCount = 0;
+
+let timeLeft = 20;
+
+let timerInterval;
+
+let answered = false;
+
+
+/* =========================================================
+   SHUFFLE
+========================================================= */
+
+function shuffle(array) {
+
+    return array.sort(
+        () => Math.random() - 0.5
+    );
+
+}
+
+
+/* =========================================================
+   START QUIZ
+========================================================= */
+
+function startQuiz() {
+
+    questions =
+        shuffle([...questionBank]);
+
+    currentQuestion = 0;
+
+    score = 0;
+
+    correctCount = 0;
+
+    wrongCount = 0;
+
+
+    document
+        .getElementById("welcomeScreen")
+        .classList
+        .remove("active");
+
+
+    document
+        .getElementById("resultScreen")
+        .classList
+        .remove("active");
+
+
+    document
+        .getElementById("quizScreen")
+        .classList
+        .add("active");
+
+
+    document
+        .getElementById("score")
+        .textContent = score;
+
+
+    loadQuestion();
+
+}
+
+
+/* =========================================================
+   LOAD QUESTION
+========================================================= */
+
+function loadQuestion() {
+
+    clearInterval(timerInterval);
+
+    answered = false;
+
+    timeLeft = 20;
+
+
+    const current =
+        questions[currentQuestion];
+
+
+    document
+        .getElementById("questionNumber")
+        .textContent =
+        `Soalan ${currentQuestion + 1} / ${questions.length}`;
+
+
+    document
+        .getElementById("question")
+        .textContent =
+        current.question;
+
+
+    document
+        .getElementById("timer")
+        .textContent =
+        timeLeft;
+
+
+    document
+        .getElementById("timerBox")
+        .classList
+        .remove("warning");
+
+
+    document
+        .getElementById("progress")
+        .style
+        .width =
+        `${(currentQuestion / questions.length) * 100}%`;
+
+
+    const optionsContainer =
+        document.getElementById("options");
+
+
+    optionsContainer.innerHTML = "";
+
+
+    document
+        .getElementById("explanation")
+        .classList
+        .remove("show");
+
+
+    document
+        .getElementById("nextBtn")
+        .classList
+        .remove("show");
+
+
+    const shuffledOptions =
+        shuffle([...current.options]);
+
+
+    shuffledOptions.forEach(
+        option => {
+
+            const button =
+                document.createElement("button");
+
+
+            button.className =
+                "option";
+
+
+            button.textContent =
+                option;
+
+
+            button.onclick =
+                () =>
+                selectAnswer(
+                    button,
+                    option
+                );
+
+
+            optionsContainer
+                .appendChild(button);
+
+        }
+    );
+
+
+    startTimer();
+
+}
+
+
+/* =========================================================
+   TIMER
+========================================================= */
+
+function startTimer() {
+
+    timerInterval =
+        setInterval(
+            () => {
+
+                timeLeft--;
+
+
+                document
+                    .getElementById("timer")
+                    .textContent =
+                    timeLeft;
+
+
+                if (timeLeft <= 5) {
+
+                    document
+                        .getElementById("timerBox")
+                        .classList
+                        .add("warning");
+
+                }
+
+
+                if (timeLeft <= 0) {
+
+                    clearInterval(
+                        timerInterval
+                    );
+
+
+                    if (!answered) {
+
+                        timeOut();
+
+                    }
+
+                }
+
+            },
+            1000
+        );
+
+}
+
+
+/* =========================================================
+   SELECT ANSWER
+========================================================= */
+
+function selectAnswer(
+    button,
+    selectedAnswer
+) {
+
+    if (answered)
+        return;
+
+
+    answered = true;
+
+
+    clearInterval(
+        timerInterval
+    );
+
+
+    const current =
+        questions[currentQuestion];
+
+
+    const allOptions =
+        document.querySelectorAll(
+            ".option"
+        );
+
+
+    allOptions.forEach(
+        option => {
+
+            option.classList
+                .add("disabled");
+
+
+            if (
+                option.textContent ===
+                current.answer
+            ) {
+
+                option.classList
+                    .add("correct");
+
+            }
+
+        }
+    );
+
+
+    if (
+        selectedAnswer ===
+        current.answer
+    ) {
+
+        button.classList
+            .add("correct");
+
+
+        score++;
+
+        correctCount++;
+
+
+        document
+            .getElementById("score")
+            .textContent =
+            score;
+
+    }
+
+    else {
+
+        button.classList
+            .add("wrong");
+
+        wrongCount++;
+
+    }
+
+
+    showExplanation();
+
+}
+
+
+/* =========================================================
+   TIME OUT
+========================================================= */
+
+function timeOut() {
+
+    answered = true;
+
+    wrongCount++;
+
+
+    const current =
+        questions[currentQuestion];
+
+
+    const allOptions =
+        document.querySelectorAll(
+            ".option"
+        );
+
+
+    allOptions.forEach(
+        option => {
+
+            option.classList
+                .add("disabled");
+
+
+            if (
+                option.textContent ===
+                current.answer
+            ) {
+
+                option.classList
+                    .add("correct");
+
+            }
+
+        }
+    );
+
+
+    showExplanation();
+
+}
+
+
+/* =========================================================
+   SHOW EXPLANATION
+========================================================= */
+
+function showExplanation() {
+
+    const current =
+        questions[currentQuestion];
+
+
+    const explanation =
+        document.getElementById(
+            "explanation"
+        );
+
+
+    explanation.innerHTML = `
+
+        <strong>
+            📖 Penerangan:
+        </strong>
+
+        <br>
+
+        ${current.explanation}
+
+        <br><br>
+
+        <strong>
+            ✅ Jawapan:
+        </strong>
+
+        ${current.answer}
+
+    `;
+
+
+    explanation.classList
+        .add("show");
+
+
+    const nextButton =
+        document.getElementById(
+            "nextBtn"
+        );
+
+
+    nextButton.classList
+        .add("show");
+
+
+    if (
+        currentQuestion ===
+        questions.length - 1
+    ) {
+
+        nextButton.textContent =
+            "LIHAT KEPUTUSAN 🏆";
+
+    }
+
+    else {
+
+        nextButton.textContent =
+            "SOALAN SETERUSNYA →";
+
+    }
+
+}
+
+
+/* =========================================================
+   NEXT QUESTION
+========================================================= */
+
+function nextQuestion() {
+
+    currentQuestion++;
+
+
+    if (
+        currentQuestion >=
+        questions.length
+    ) {
+
+        showResult();
+
+    }
+
+    else {
+
+        loadQuestion();
+
+    }
+
+}
+
+
+/* =========================================================
+   RESULT
+========================================================= */
+
+function showResult() {
+
+    clearInterval(
+        timerInterval
+    );
+
+
+    document
+        .getElementById("quizScreen")
+        .classList
+        .remove("active");
+
+
+    document
+        .getElementById("resultScreen")
+        .classList
+        .add("active");
+
+
+    const total =
+        questions.length;
+
+
+    const percentage =
+        Math.round(
+            (score / total) * 100
+        );
+
+
+    document
+        .getElementById("finalScore")
+        .textContent =
+        score;
+
+
+    document
+        .getElementById("percentage")
+        .textContent =
+        `${percentage}%`;
+
+
+    document
+        .getElementById("correctAnswers")
+        .textContent =
+        correctCount;
+
+
+    document
+        .getElementById("wrongAnswers")
+        .textContent =
+        wrongCount;
+
+
+    document
+        .getElementById("totalQuestions")
+        .textContent =
+        total;
+
+
+    let title;
+
+    let message;
+
+    let trophy;
+
+
+    if (percentage >= 90) {
+
+        title =
+            "MASYA-ALLAH! 🌟";
+
+        message =
+            "Pengetahuan anda tentang halal dan haram sangat mantap!";
+
+        trophy =
+            "🏆";
+
+    }
+
+    else if (percentage >= 70) {
+
+        title =
+            "TAHNIAH! 🎉";
+
+        message =
+            "Anda mempunyai pengetahuan yang baik. Teruskan belajar!";
+
+        trophy =
+            "🥇";
+
+    }
+
+    else if (percentage >= 50) {
+
+        title =
+            "BAGUS! 👍";
+
+        message =
+            "Anda sudah mempunyai asas yang baik. Tingkatkan lagi pengetahuan anda!";
+
+        trophy =
+            "🥈";
+
+    }
+
+    else {
+
+        title =
+            "JANGAN BERPUTUS ASA! 💪";
+
+        message =
+            "Cuba lagi dan fahami penerangan bagi setiap makanan!";
+
+        trophy =
+            "📚";
+
+    }
+
+
+    document
+        .getElementById("resultTitle")
+        .textContent =
+        title;
+
+
+    document
+        .getElementById("resultMessage")
+        .textContent =
+        message;
+
+
+    document
+        .getElementById("trophy")
+        .textContent =
+        trophy;
+
+}
+
+
+/* =========================================================
+   RESTART
+========================================================= */
+
+function restartQuiz() {
+
+    clearInterval(
+        timerInterval
+    );
+
+
+    document
+        .getElementById("resultScreen")
+        .classList
+        .remove("active");
+
+
+    document
+        .getElementById("quizScreen")
+        .classList
+        .remove("active");
+
+
+    document
+        .getElementById("welcomeScreen")
+        .classList
+        .add("active");
+
+}
+
+
+</script>
+
+</body>
+</html>
